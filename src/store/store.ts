@@ -6,11 +6,19 @@ export interface State {
   horses: Horse[]
 }
 
+export enum MutationTypes {
+  GENERATE_HORSES = 'GENERATE_HORSES',
+}
+
 const state: State = {
-  horses: [...generateHorses()],
+  horses: [],
 }
 const getters = {}
 const actions = {}
-const mutations = {}
+const mutations = {
+  [MutationTypes.GENERATE_HORSES](state: State) {
+    state.horses = [...generateHorses()]
+  },
+}
 
 export const store = createStore({ state, getters, actions, mutations })
