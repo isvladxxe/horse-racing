@@ -20,3 +20,26 @@ export const COLORS: string[] = [
   'Turquoise',
   'Salmon',
 ]
+
+export const DARK_COLORS: string[] = [
+  'MidnightBlue',
+  'DarkSlateGray',
+  'DarkOliveGreen',
+  'SaddleBrown',
+  'DarkGreen',
+  'FireBrick',
+  'DarkRed',
+  'DarkBlue',
+  'Indigo',
+  'DarkMagenta',
+  'DarkSlateBlue',
+  'RebeccaPurple',
+  'SeaGreen',
+  'DarkCyan',
+  'SlateGray',
+  'Chocolate',
+  'DimGray',
+  'Brown',
+  'DarkGoldenRod',
+  'DarkKhaki',
+]
