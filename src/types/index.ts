@@ -4,3 +4,8 @@ export interface Horse {
   color: string
   condition: number
 }
+
+export type RaceRound = {
+  distance: number
+  results: number[]
+}

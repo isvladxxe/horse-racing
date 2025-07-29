@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import HorsesList from '@/components/HorsesList.vue'
 import { useStore } from 'vuex'
-import { MutationTypes, type State } from './store/store'
+import { MutationTypes, type State } from '@/store/store'
+import HorsesList from '@/components/HorsesList.vue'
+import RaceTrack from '@/components/RaceTrack.vue'
 
 const store = useStore<State>()
 </script>
@@ -18,7 +19,8 @@ const store = useStore<State>()
 
     <HorsesList></HorsesList>
 
-    <section class="track"></section>
+    <RaceTrack class="track"></RaceTrack>
+
     <section class="info">
       <div>
         <h3 class="bg-c-blue">Program</h3>
