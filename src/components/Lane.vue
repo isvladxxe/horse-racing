@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import horseSvg from '@/assets/horse.svg'
 const props = defineProps({
   progress: {
     type: Number,
@@ -24,7 +23,7 @@ const props = defineProps({
           left: `clamp(0px, calc(${props.progress}% - 25px), calc(100% - 50px))`,
         }"
       >
-        <img :src="horseSvg" alt="horse" />
+        <slot name="runner" :class="'runner'"></slot>
       </div>
     </div>
     <div class="finish-line"></div>
