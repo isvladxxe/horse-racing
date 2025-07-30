@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { useStore } from 'vuex'
-import { MutationTypes, type State } from '@/store/store'
+import { MutationTypes, ActionTypes, type State } from '@/store/store'
 import HorsesList from '@/components/HorsesList.vue'
 import RaceTrack from '@/components/RaceTrack.vue'
+import { computed } from 'vue'
 
 const store = useStore<State>()
+
+const isPlaying = computed<Boolean>(() => store.getters.isPlaying)
+const isCanPlay = computed<Boolean>(() => store.getters.isCanPlay)
 </script>
 
 <template>
@@ -12,8 +16,12 @@ const store = useStore<State>()
     <header class="header bg-c-red">
       <h1>Horse Racing</h1>
       <div class="controls">
-        <button @click="store.commit(MutationTypes.GENERATE_HORSES)">Generate Program</button>
-        <button>Start</button>
+        <button :disabled="!!isPlaying" @click="store.commit(MutationTypes.GENERATE_HORSES)">
+          Generate Program
+        </button>
+        <button :disabled="!isCanPlay" @click="store.dispatch(ActionTypes.START_STOP)">
+          {{ isPlaying ? 'Pause' : 'Start' }}
+        </button>
       </div>
     </header>
 

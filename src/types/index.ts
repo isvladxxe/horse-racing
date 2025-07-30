@@ -5,7 +5,12 @@ export interface Horse {
   condition: number
 }
 
+export type RoundResult = {
+  horseId: number
+  traveled: number
+}
+
 export type RaceRound = {
   distance: number
-  results: number[]
+  results: RoundResult[]
 }

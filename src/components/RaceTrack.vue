@@ -6,7 +6,7 @@
           {{ index + 1 }}
         </template>
         <template #text>
-          <span class="horse-name"> {{ horses[index].name }} </span>
+          <span class="horse-name"> {{ horses[race.results[index].horseId].name }} </span>
         </template>
       </Lane>
     </div>
@@ -21,6 +21,8 @@ import Lane from './Lane.vue'
 const store = useStore()
 const horsesProgress = computed(() => store.getters.currentRaceProgress)
 const horses = computed(() => store.state.horses)
+
+const race = computed(() => store.getters.currentRace)
 </script>
 
 <style lang="scss" scoped>
