@@ -1,14 +1,19 @@
 <script setup lang="ts">
-import { useStore } from 'vuex'
-import { MutationTypes, ActionTypes, type State } from '@/store/store'
-import HorsesList from '@/components/HorsesList.vue'
-import RaceTrack from '@/components/RaceTrack.vue'
 import { computed } from 'vue'
+import { useStore } from 'vuex'
+import { MutationTypes, ActionTypes, type State } from './store/store'
+import type { HorsesView, LapProgView, LapResView } from './types'
+import Table from './components/Table.vue'
+import RaceTrack from './components/RaceTrack.vue'
 
 const store = useStore<State>()
 
 const isPlaying = computed<Boolean>(() => store.getters.isPlaying)
 const isCanPlay = computed<Boolean>(() => store.getters.isCanPlay)
+
+const horsesView = computed<HorsesView[]>(() => store.getters.horsesView)
+const lapProgView = computed<LapProgView[]>(() => store.getters.lapProgView)
+const lapResView = computed<LapResView[]>(() => store.getters.lapResView)
 </script>
 
 <template>
@@ -24,17 +29,41 @@ const isCanPlay = computed<Boolean>(() => store.getters.isCanPlay)
         </button>
       </div>
     </header>
-
-    <HorsesList></HorsesList>
-
-    <RaceTrack class="track"></RaceTrack>
+    <Table :items="horsesView">
+      <template #title>
+        <h3 class="bg-c-yellow">Horse List (1-20)</h3>
+      </template>
+    </Table>
+    <RaceTrack class="track" />
 
     <section class="info">
       <div>
         <h3 class="bg-c-blue">Program</h3>
+        <Table
+          v-for="currentRound in lapProgView"
+          :key="'prog' + currentRound.lapId"
+          :items="currentRound.items"
+        >
+          <template #title>
+            <span class="bg-c-red"
+              >{{ currentRound.lapId }}ST Lap - {{ currentRound.distance }}m
+            </span>
+          </template>
+        </Table>
       </div>
       <div>
         <h3 class="bg-c-green">Results</h3>
+        <Table
+          v-for="currentRound in lapResView"
+          :key="'res' + currentRound.lapId"
+          :items="currentRound.items"
+        >
+          <template #title>
+            <span class="bg-c-red"
+              >{{ currentRound.lapId }}ST Lap - {{ currentRound.distance }}m
+            </span>
+          </template>
+        </Table>
       </div>
     </section>
   </div>

@@ -1,7 +1,7 @@
 import { createStore } from 'vuex'
 import type { ActionTree, MutationTree, GetterTree } from 'vuex'
 import { generateHorses } from '@/services/horseGenerator'
-import type { Horse, RaceRound, RoundResult } from '@/types'
+import type { Horse, HorsesView, LapProgView, LapResView, RaceRound, RoundResult } from '@/types'
 import { createLoopService } from '@/services/loopService'
 import { DISTANCES, RACE_HORSE_LIMIT, RACE_ROUNDS } from '@/constants/race'
 import { shuffle } from '@/utils/random'
@@ -37,6 +37,7 @@ const state: State = {
 
 const getters: GetterTree<State, State> = {
   isPlaying: (s): boolean => s.isPlaying,
+
   isCanPlay: (s, g): boolean => {
     if (s.rounds.length === 0) return false
     const hasNextRound = s.raceNo < s.rounds.length - 1
@@ -54,6 +55,41 @@ const getters: GetterTree<State, State> = {
   },
 
   isCurrentRoundEnded: (s, g): boolean => g.currentRaceProgress.every((p: number) => p === 100),
+
+  horsesView: (s): HorsesView[] =>
+    s.horses.map(({ name, color, condition }) => ({ name, color, condition })),
+
+  lapProgView: (s): LapProgView[] => {
+    return s.rounds.map(({ id, distance, results }) => {
+      return {
+        lapId: id,
+        distance,
+        items: results.map(({ horseId }, track) => {
+          return {
+            ['track №']: track + 1,
+            name: s.horses[horseId].name,
+          }
+        }),
+      }
+    })
+  },
+
+  lapResView: (s): LapResView[] => {
+    return s.rounds.map(({ id, distance, results }) => {
+      const _results = results.slice().sort((a, b) => a.ticks - b.ticks)
+
+      return {
+        lapId: id,
+        distance,
+        items: _results.map(({ horseId }, place) => {
+          return {
+            ['Place']: place + 1,
+            name: s.horses[horseId].name,
+          }
+        }),
+      }
+    })
+  },
 }
 
 const mutations: MutationTree<State> = {
@@ -67,11 +103,11 @@ const mutations: MutationTree<State> = {
     state.horses = [...generateHorses()]
 
     state.rounds = DISTANCES.map((distance, idx) => {
-      const horseIds = state.horses.map((horse) => horse.id)
+      const horseIds = state.horses.map((h) => h.id)
       shuffle(horseIds)
       horseIds.length = RACE_HORSE_LIMIT
 
-      const results: RoundResult[] = horseIds.map((id) => ({ horseId: id, traveled: 0 }))
+      const results: RoundResult[] = horseIds.map((id) => ({ horseId: id, ticks: 0, traveled: 0 }))
       return { id: idx + 1, distance, results }
     })
   },
@@ -80,6 +116,7 @@ const mutations: MutationTree<State> = {
     const round = state.rounds[state.raceNo]
     round.results.forEach((result) => {
       if (result.traveled < round.distance) {
+        result.ticks++
         const distance = calcTickDistance(state.horses[result.horseId].condition)
         result.traveled += distance
         state.horses[result.horseId].condition = rollCondition(
