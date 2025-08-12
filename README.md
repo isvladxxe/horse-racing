@@ -1,3 +1,6 @@
+[live demo on pages!](https://isvladxxe.github.io/horse-racing/)
+
+
 # horse-racing
 # 🐎 Horse Racing Game - Test Assignment (Front-End Case Study)
 
@@ -90,12 +93,6 @@ bun dev
 
 ```sh
 bun run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-bun test:unit
 ```
 
 ### Lint with [ESLint](https://eslint.org/)
